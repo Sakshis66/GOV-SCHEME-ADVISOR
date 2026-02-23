@@ -1,0 +1,68 @@
+{
+  "title": "Smart Scheme Advisor",
+  "nav_home": "Home",
+  "nav_schemes": "Schemes",
+  "nav_find": "Find Scheme",
+  "nav_apply": "Apply",
+  "nav_help": "Help",
+  "nav_stats": "Statistics",
+
+  "hero_heading": "Empowering Farmers & Women",
+  "hero_text": "Find government schemes you are eligible for in just one click.",
+  "find_button": "Find Eligible Schemes",
+
+  "feature1_title": "Smart Scheme Finder",
+  "feature1_desc": "Schemes based on your profile",
+
+  "feature2_title": "3 Language Support",
+  "feature2_desc": "English, Hindi & Marathi",
+
+  "feature3_title": "Step-by-Step Guidance",
+  "feature3_desc": "Easy application process",
+
+  "form_heading": "Find Your Eligible Schemes",
+  "form_subheading": "Fill in your details below to discover government schemes tailored for you",
+  "form_category": "Category",
+  "form_state": "State",
+  "form_age": "Age",
+  "form_income": "Annual Income",
+  "form_land": "Land Holding",
+  "form_submit": "Find Eligible Schemes",
+
+  "results_heading": "Eligible Schemes for You",
+  "benefits": "Benefits",
+  "view_details": "View Details",
+  "no_results": "No eligible schemes found. Please try different criteria.",
+
+  "description": "Description",
+  "eligibility": "Eligibility Criteria",
+  "required_documents": "Required Documents",
+  "application_process": "Application Process",
+  "apply_now": "Apply Now",
+
+  "schemes_heading": "All Available Schemes",
+  "apply_heading": "How to Apply",
+  "apply_content": "To apply for government schemes, follow these steps: 1) Use our Smart Scheme Finder to identify eligible schemes based on your profile, 2) Review the detailed scheme information including eligibility criteria and required documents, 3) Click on the 'Apply Now' button for your chosen scheme, 4) You will be redirected to the official government portal where you can complete the application process. For offline applications, visit your nearest Common Service Centre (CSC) or Block Development Office with the required documents.",
+  
+  "help_heading": "Frequently Asked Questions",
+  "help_item1_title": "How do I find eligible schemes?",
+  "help_item1_desc": "Click on 'Find Scheme' in the navigation menu, fill in your details (category, state, age, income, and land holding if applicable), and submit the form. The system will display all schemes you are eligible for.",
+  "help_item2_title": "What documents do I need?",
+  "help_item2_desc": "Required documents vary by scheme but commonly include: Aadhaar card, proof of address, income certificate, bank account details, and scheme-specific documents. Check each scheme's details page for a complete list.",
+  "help_item3_title": "Can I apply offline?",
+  "help_item3_desc": "Yes, most schemes support both online and offline applications. For offline applications, visit your nearest Common Service Centre (CSC), Block Development Office, or District Collector's office with all required documents.",
+
+  "stats_heading": "Scheme Statistics",
+  "stats_women_title": "Schemes for Women",
+  "stats_women_desc": "Available schemes for women aged 1-90 years",
+  "stats_farmer_title": "Schemes for Farmers",
+  "stats_farmer_desc": "Available schemes for all farmers",
+  "stats_total_title": "Total Schemes",
+  "stats_total_desc": "Government schemes available in our database",
+
+  "filter_heading": "Filter Schemes",
+  "clear_filters": "Clear All",
+  "schemes_found": "schemes found",
+
+  "footer_text": "© 2026 Government of India | Smart Scheme Advisor"
+}

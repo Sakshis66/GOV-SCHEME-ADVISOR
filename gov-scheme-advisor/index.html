@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Scheme Advisor | Government of India</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- TOP HEADER -->
+<header class="top-header">
+  <div class="container">
+    <div class="logo">
+      <img src="assets/logo.png" alt="Gov Logo">
+      <span data-key="title"></span>
+    </div>
+    <div class="lang-switch">
+      <button onclick="loadLanguage('en')">EN</button>
+      <button onclick="loadLanguage('hi')">हिं</button>
+      <button onclick="loadLanguage('mr')">मराठी</button>
+      <button onclick="toggleTheme()" title="Toggle Theme">🌓</button>
+
+    </div>
+  </div>
+</header>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <ul>
+    <li><a href="#home" onclick="showSection('home'); return false;" data-key="nav_home" class="nav-link" data-section="home"></a></li>
+    <li><a href="#schemes" onclick="showSection('schemes'); return false;" data-key="nav_schemes" class="nav-link" data-section="schemes"></a></li>
+    <li><a href="#find" onclick="showSection('find'); return false;" data-key="nav_find" class="nav-link" data-section="find"></a></li>
+    <li><a href="#apply" onclick="showSection('apply'); return false;" data-key="nav_apply" class="nav-link" data-section="apply"></a></li>
+    <li><a href="#help" onclick="showSection('help'); return false;" data-key="nav_help" class="nav-link" data-section="help"></a></li>
+    <li><a href="#stats" onclick="showSection('stats'); return false;" data-key="nav_stats" class="nav-link" data-section="stats"></a></li>
+  </ul>
+</nav>
+
+<!-- HOME SECTION -->
+<section id="home" class="section-content">
+  <!-- HERO -->
+  <div class="hero">
+    <h1 data-key="hero_heading"></h1>
+    <p data-key="hero_text"></p>
+    <button class="primary-btn" onclick="scrollToForm()" data-key="find_button"></button>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features">
+    <div class="feature-card">
+      <h3 data-key="feature1_title"></h3>
+      <p data-key="feature1_desc"></p>
+    </div>
+    <div class="feature-card">
+      <h3 data-key="feature2_title"></h3>
+      <p data-key="feature2_desc"></p>
+    </div>
+    <div class="feature-card">
+      <h3 data-key="feature3_title"></h3>
+      <p data-key="feature3_desc"></p>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEMES SECTION -->
+<section id="schemes" class="section-content" style="display: none;">
+  <div class="schemes-wrapper">
+    <!-- LEFT SIDEBAR FILTERS -->
+    <aside class="schemes-sidebar">
+      <div class="sidebar-header">
+        <h3 data-key="filter_heading">Filter Schemes</h3>
+        <button class="clear-filters-btn" onclick="clearFilters()" data-key="clear_filters">Clear All</button>
+      </div>
+      
+      <div class="filter-group">
+        <label data-key="form_category">Category</label>
+        <select id="filter-category" class="filter-select" onchange="filterSchemes()">
+          <option value="">All Categories</option>
+          <option value="farmer">Farmer</option>
+          <option value="woman">Woman</option>
+          <option value="student">Student</option>
+          <option value="senior">Senior Citizen</option>
+          <option value="youth">Youth</option>
+          <option value="disabled">Disabled</option>
+          <option value="scst">SC/ST</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label data-key="form_state">State</label>
+        <select id="filter-state" class="filter-select" onchange="filterSchemes()">
+          <option value="">All States</option>
+          <option value="maharashtra">Maharashtra</option>
+          <option value="delhi">Delhi</option>
+          <option value="up">Uttar Pradesh</option>
+          <option value="gujarat">Gujarat</option>
+          <option value="karnataka">Karnataka</option>
+          <option value="tamilnadu">Tamil Nadu</option>
+          <option value="westbengal">West Bengal</option>
+          <option value="rajasthan">Rajasthan</option>
+          <option value="bihar">Bihar</option>
+          <option value="andhrapradesh">Andhra Pradesh</option>
+          <option value="telangana">Telangana</option>
+          <option value="kerala">Kerala</option>
+          <option value="punjab">Punjab</option>
+          <option value="haryana">Haryana</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label data-key="form_age">Age Range</label>
+        <select id="filter-age" class="filter-select" onchange="filterSchemes()">
+          <option value="">All Ages</option>
+          <option value="18-30">18-30 years</option>
+          <option value="31-45">31-45 years</option>
+          <option value="46-60">46-60 years</option>
+          <option value="60+">60+ years</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label data-key="form_income">Annual Income</label>
+        <select id="filter-income" class="filter-select" onchange="filterSchemes()">
+          <option value="">All Income Levels</option>
+          <option value="below_1lakh">Below ₹1 Lakh</option>
+          <option value="1lakh_3lakh">₹1 Lakh - ₹3 Lakh</option>
+          <option value="3lakh_5lakh">₹3 Lakh - ₹5 Lakh</option>
+          <option value="above_5lakh">Above ₹5 Lakh</option>
+        </select>
+      </div>
+
+      <div class="filter-group" id="filter-land-group" style="display: none;">
+        <label data-key="form_land">Land Holding</label>
+        <select id="filter-land" class="filter-select" onchange="filterSchemes()">
+          <option value="">All Land Holdings</option>
+          <option value="landless">Landless</option>
+          <option value="small">Small (Below 2 hectares)</option>
+          <option value="marginal">Marginal (2-10 hectares)</option>
+          <option value="large">Large (Above 10 hectares)</option>
+        </select>
+      </div>
+
+      <div class="filter-results-count">
+        <span id="filtered-count">0</span> <span data-key="schemes_found">schemes found</span>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="schemes-main-content">
+      <h2 data-key="schemes_heading" class="schemes-page-heading"></h2>
+      <div id="all-schemes-container" class="results-container"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FIND SCHEME SECTION -->
+<section id="find" class="section-content" style="display: none;">
+  <!-- FORM SECTION -->
+  <div class="form-section" id="form-section">
+  <div class="container">
+    <h2 data-key="form_heading"></h2>
+    <p data-key="form_subheading"></p>
+    <form id="eligibility-form" class="eligibility-form">
+      <div class="form-group">
+        <label data-key="form_category"></label>
+        <select id="category" name="category" required>
+          <option value="">-- Select Category --</option>
+          <option value="farmer">Farmer</option>
+          <option value="woman">Woman</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label data-key="form_state"></label>
+        <select id="state" name="state" required>
+          <option value="">-- Select State --</option>
+          <option value="maharashtra">Maharashtra</option>
+          <option value="delhi">Delhi</option>
+          <option value="up">Uttar Pradesh</option>
+          <option value="gujarat">Gujarat</option>
+          <option value="karnataka">Karnataka</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label data-key="form_age"></label>
+        <input type="number" id="age" name="age" min="18" max="100" required>
+      </div>
+      
+      <div class="form-group">
+        <label data-key="form_income"></label>
+        <select id="income" name="income" required>
+          <option value="">-- Select Annual Income --</option>
+          <option value="below_1lakh">Below ₹1 Lakh</option>
+          <option value="1lakh_3lakh">₹1 Lakh - ₹3 Lakh</option>
+          <option value="3lakh_5lakh">₹3 Lakh - ₹5 Lakh</option>
+          <option value="above_5lakh">Above ₹5 Lakh</option>
+        </select>
+      </div>
+      
+      <div class="form-group" id="land-holding-group" style="display: none;">
+        <label data-key="form_land"></label>
+        <select id="landHolding" name="landHolding">
+          <option value="">-- Select Land Holding --</option>
+          <option value="landless">Landless</option>
+          <option value="small">Small (Below 2 hectares)</option>
+          <option value="marginal">Marginal (2-10 hectares)</option>
+          <option value="large">Large (Above 10 hectares)</option>
+        </select>
+      </div>
+      
+      <button type="submit" class="primary-btn" data-key="form_submit"></button>
+    </form>
+  </div>
+
+  <!-- RESULTS SECTION -->
+  <div class="results-section" id="results-section" style="display: none;">
+    <div class="container">
+      <h2 data-key="results_heading"></h2>
+      <div id="results-container" class="results-container"></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY SECTION -->
+<section id="apply" class="section-content" style="display: none;">
+  <div class="container" style="padding: 80px 40px; background: var(--white); margin: 40px; border-radius: 16px; box-shadow: 0 4px 20px var(--shadow-soft);">
+    <h2 data-key="apply_heading" style="text-align: center; color: var(--primary-blue); font-size: 32px; margin-bottom: 30px; font-weight: 700;"></h2>
+    <div data-key="apply_content" style="max-width: 800px; margin: 0 auto; color: var(--neutral-gray); line-height: 1.8; font-size: 16px;"></div>
+  </div>
+</section>
+
+<!-- HELP SECTION -->
+<section id="help" class="section-content" style="display: none;">
+  <div class="container" style="padding: 80px 40px; background: var(--white); margin: 40px; border-radius: 16px; box-shadow: 0 4px 20px var(--shadow-soft);">
+    <h2 data-key="help_heading" style="text-align: center; color: var(--primary-blue); font-size: 32px; margin-bottom: 40px; font-weight: 700;"></h2>
+    <div id="help-content" style="max-width: 800px; margin: 0 auto;">
+      <div class="help-item" style="margin-bottom: 30px; padding: 25px; background: var(--neutral-lighter); border-radius: 12px; border-left: 4px solid var(--primary-blue);">
+        <h3 data-key="help_item1_title" style="color: var(--primary-blue); margin-bottom: 12px; font-size: 20px; font-weight: 600;"></h3>
+        <p data-key="help_item1_desc" style="color: var(--neutral-gray); line-height: 1.7;"></p>
+      </div>
+      <div class="help-item" style="margin-bottom: 30px; padding: 25px; background: var(--neutral-lighter); border-radius: 12px; border-left: 4px solid var(--secondary-teal);">
+        <h3 data-key="help_item2_title" style="color: var(--secondary-teal); margin-bottom: 12px; font-size: 20px; font-weight: 600;"></h3>
+        <p data-key="help_item2_desc" style="color: var(--neutral-gray); line-height: 1.7;"></p>
+      </div>
+      <div class="help-item" style="margin-bottom: 30px; padding: 25px; background: var(--neutral-lighter); border-radius: 12px; border-left: 4px solid var(--primary-blue);">
+        <h3 data-key="help_item3_title" style="color: var(--primary-blue); margin-bottom: 12px; font-size: 20px; font-weight: 600;"></h3>
+        <p data-key="help_item3_desc" style="color: var(--neutral-gray); line-height: 1.7;"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS SECTION -->
+<section id="stats" class="section-content" style="display: none;">
+  <div class="container" style="padding: 80px 40px; background: var(--bg-white); margin: 40px; border-radius: 16px; box-shadow: var(--shadow-soft);">
+    <h2 data-key="stats_heading" style="text-align: center; color: var(--gov-blue); font-size: 32px; margin-bottom: 50px; font-weight: 700;"></h2>
+    <div style="max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+      <div style="text-align: center; padding: 40px; background: linear-gradient(135deg, var(--gov-green-light), #ffffff); border-radius: 16px; box-shadow: var(--shadow-soft); border-top: 5px solid var(--gov-green);">
+        <div style="font-size: 56px; font-weight: 700; color: var(--gov-green); margin-bottom: 15px;" id="women-schemes-count">0</div>
+        <h3 data-key="stats_women_title" style="color: var(--gov-blue); font-size: 22px; font-weight: 600; margin-bottom: 10px;"></h3>
+        <p data-key="stats_women_desc" style="color: var(--text-muted); font-size: 15px; line-height: 1.6;"></p>
+      </div>
+      <div style="text-align: center; padding: 40px; background: linear-gradient(135deg, #dbeafe, #ffffff); border-radius: 16px; box-shadow: var(--shadow-soft); border-top: 5px solid var(--gov-blue);">
+        <div style="font-size: 56px; font-weight: 700; color: var(--gov-blue); margin-bottom: 15px;" id="farmer-schemes-count">0</div>
+        <h3 data-key="stats_farmer_title" style="color: var(--gov-blue); font-size: 22px; font-weight: 600; margin-bottom: 10px;"></h3>
+        <p data-key="stats_farmer_desc" style="color: var(--text-muted); font-size: 15px; line-height: 1.6;"></p>
+      </div>
+      <div style="text-align: center; padding: 40px; background: linear-gradient(135deg, #fff7ed, #ffffff); border-radius: 16px; box-shadow: var(--shadow-soft); border-top: 5px solid var(--saffron);">
+        <div style="font-size: 56px; font-weight: 700; color: var(--saffron); margin-bottom: 15px;" id="total-schemes-count">0</div>
+        <h3 data-key="stats_total_title" style="color: var(--gov-blue); font-size: 22px; font-weight: 600; margin-bottom: 10px;"></h3>
+        <p data-key="stats_total_desc" style="color: var(--text-muted); font-size: 15px; line-height: 1.6;"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p data-key="footer_text"></p>
+</footer>
+
+<script src="js/language.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
